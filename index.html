@@ -1,13 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14131d"><title>Secret Grid</title><script>try{if(localStorage.getItem('secret-grid-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#f9f9f5'}}catch{}</script><style>:root{
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d1e"><title>Secret Grid</title><script>try{if(localStorage.getItem('secret-grid-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#fff8e6'}}catch{}</script><style>:root{
   color-scheme:dark;
-  --page:#14131d;--panel:#1e1d2b;--tile:#272638;--line:#3a394e;
-  --text:#fcfbff;--soft:#bbb7ce;--accent:#d9f76b;--accent-ink:#222713;
-  --purple:#c7b7ff;--radius:18px;
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   color:var(--text);background:var(--page)
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#2b2540,transparent 32rem),var(--page);min-height:100dvh}
+body{margin:0;min-height:100dvh}
 body.private{--accent:var(--purple);--accent-ink:#241a42;--panel:#24203a;--tile:#302a46;--line:#4b4268;background:radial-gradient(ellipse at 50% 0%,#3a2c59,transparent 38rem),var(--page)}
 button{appearance:none;font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
 button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
@@ -31,20 +28,17 @@ h2{font-size:1.12rem;letter-spacing:-.02em}
 .primary{width:100%;min-height:54px;padding:11px 15px;border:1px solid transparent;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:850;font-size:1.08rem}
 .primary:disabled{background:var(--tile);color:#a29fb5;border-color:var(--line);cursor:default}
 .choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.choice{border:1px solid var(--line);background:var(--tile);border-radius:10px;min-width:0;min-height:46px;padding:8px 3px;font-weight:800}
-.choice[aria-pressed=true]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.choice{border:1px solid var(--line);background:var(--tile);border-radius:4px;min-width:0;min-height:46px;padding:8px 3px;font-weight:800}
 .topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.topics .choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;text-align:left;padding:11px 12px;min-height:83px;--topic:#d9f76b}
-.topics .choice:nth-child(2){--topic:#ffb482}.topics .choice:nth-child(3){--topic:#9ed9ff}.topics .choice:nth-child(4){--topic:#c7b7ff}
-.topics .choice[aria-pressed=true]{border-color:var(--topic);color:var(--text);box-shadow:inset 0 0 0 1px var(--topic);background:#303044}
-.topic-icon{color:var(--topic);display:block;width:25px;height:25px}.topic-icon svg{width:100%;height:100%}
-.card-count{position:absolute;right:8px;top:8px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#171623;color:var(--topic);font-weight:820;font-size:.8125rem;font-variant-numeric:tabular-nums}
+.topics .choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;text-align:left;padding:11px 12px;min-height:83px}
+.topics .choice[aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--topic);background:#303044}
+.topic-icon{display:block;width:min(68%,15dvh)}.topic-icon svg{width:100%;height:100%}
+.card-count{position:absolute;right:8px;top:8px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#171623;font-weight:820;font-size:.8125rem;font-variant-numeric:tabular-nums}
 .private-icon,.result-icon{display:grid;place-items:center;width:62px;height:62px;border:1px solid var(--line);border-radius:17px;background:var(--tile);font-size:31px;line-height:1}
 .secret{color:var(--accent);font-size:clamp(30px,9vw,57px);font-weight:900;line-height:1.1;letter-spacing:-.06em;overflow-wrap:anywhere}
 .progress{display:flex;gap:5px;width:100%}.progress span{height:5px;background:var(--line);border-radius:8px;flex:1}.progress span.done{background:var(--accent)}
 .word-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .word{min-height:62px;padding:5px 3px;display:grid;place-items:center;text-align:center;overflow-wrap:anywhere;border-radius:10px;border:1px solid var(--line);background:var(--tile);font-weight:780;font-size:clamp(.875rem,3.55vw,1.13rem);line-height:1.12}
-.word:nth-child(8n+2),.word:nth-child(8n+4),.word:nth-child(8n+5),.word:nth-child(8n+7){background:#302d44}
 .board-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}.board-actions .primary{min-height:50px}
 .vote-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vote-grid .choice{min-height:56px}
 .callout{display:grid;gap:3px;border:1px solid var(--line);border-radius:12px;background:var(--tile);padding:12px;width:100%}
@@ -72,31 +66,99 @@ dialog ol{padding-left:24px;line-height:1.45}dialog li{padding:4px 0}
 .theme-choice input{margin:0;width:16px;height:16px;accent-color:var(--accent)}
 .theme-choice:focus-within{outline:2px solid var(--focus,var(--purple));outline-offset:2px}
 @media(max-width:360px){.brand{font-size:22px;gap:7px}.header-actions{gap:5px}.header-actions .help:not(.settings-button){padding-inline:9px;font-size:.8125rem}}
-:root[data-theme=light]{
-  color-scheme:light;
-  --page:#f9f9f5;--panel:#fff;--tile:#f2f2ed;--line:#d0d1c5;
-  --text:#20221c;--soft:#53564d;--accent:#536904;--accent-ink:#fff;
-  --purple:#674c9d;--focus:#674c9d;
+@font-face{font-family:Arcade;src:url(Jersey10.ttf) format("truetype");font-display:swap}
+:root{
+  --page:#080d1e;--panel:#0b1226;--tile:#101c35;--line:#265171;
+  --text:#fff2ce;--soft:#b9d1e5;--accent:#14f5ef;--accent-ink:#080d1e;
+  --purple:#ff6369;--lime:#d2fa27;--radius:6px
 }
-:root[data-theme=light] body{background:radial-gradient(ellipse at 50% 0%,#eef3d9,transparent 32rem),var(--page)}
-:root[data-theme=light] body.private{--accent:#674c9d;--accent-ink:#fff;--panel:#fbf8ff;--tile:#ece5f5;--line:#cdc0df;background:radial-gradient(ellipse at 50% 0%,#e9dff5,transparent 38rem),var(--page)}
-:root[data-theme=light] .logo i:nth-child(3){background:#b76347}
-:root[data-theme=light] .word:nth-child(8n+2),:root[data-theme=light] .word:nth-child(8n+4),:root[data-theme=light] .word:nth-child(8n+5),:root[data-theme=light] .word:nth-child(8n+7){background:#e9edde}
-:root[data-theme=light] .topics .choice{--topic:#536904}
-:root[data-theme=light] .topics .choice:nth-child(2){--topic:#a24b2a}
-:root[data-theme=light] .topics .choice:nth-child(3){--topic:#326688}
-:root[data-theme=light] .topics .choice:nth-child(4){--topic:#674c9d}
-:root[data-theme=light] .topics .choice[aria-pressed=true]{background:#edf1df}
-:root[data-theme=light] .card-count{background:#fff}
-:root[data-theme=light] .primary:disabled{color:#65685b}
-:root[data-theme=light] dialog::backdrop{background:#29263885}
+:root[data-theme=light]{
+  color-scheme:light;--page:#fff8e6;--panel:#fff;--tile:#dbf3ff;--line:#86b8ce;
+  --text:#091831;--soft:#33465f;--accent:#006971;--accent-ink:white;
+  --purple:#b72843;--lime:#456700
+}
+body,body.private{
+  background:linear-gradient(180deg,#00dcff0e,transparent 45%),var(--page)
+}
+body.private{--accent:var(--purple);--panel:var(--page);--tile:var(--page);--line:var(--purple)}
+:root[data-theme=light] body.private{--accent-ink:white}
+.shell{max-width:32rem;gap:16px;padding-top:max(12px,env(safe-area-inset-top))}
+header{flex-wrap:wrap}
+.brand,h1,h2,.eyebrow,.primary,.secondary,.choice,.secret,.help,#settings legend{
+  font-family:Arcade,monospace;font-weight:400;letter-spacing:.015em;text-transform:uppercase;line-height:1
+}
+.brand{font-size:clamp(23px,7vw,36px);color:var(--accent)}
+.help{font-size:19px;padding:6px 9px}
+button,.word,.callout,.theme-choice,.private-icon,.result-icon{border-radius:4px!important}
+.primary,.secondary,.choice{font-size:clamp(22px,6vw,30px)}
+.primary{background:#ff6469;color:#110e20;border:3px solid #ff9793;box-shadow:0 4px #a52e41,0 7px var(--accent);margin-bottom:7px}
+.primary:active:not(:disabled){transform:translateY(4px);box-shadow:0 3px var(--accent)}
+.primary:disabled{background:var(--tile);color:var(--soft);border-color:var(--line);box-shadow:none}
+.secondary,.choice,.panel,dialog{border:2px solid var(--accent)}
+.choice{background:var(--panel)}
+.choice[aria-pressed=true]{background:#d2fa27;color:#080d1e;border-color:#d2fa27;box-shadow:0 3px #789310}
+.eyebrow,#settings legend{font-size:22px}
+h2{font-size:26px}
+.word:nth-child(n){background:var(--tile);border-color:var(--line)}
+.word:nth-child(8n+2),.word:nth-child(8n+4),.word:nth-child(8n+5),.word:nth-child(8n+7){background:var(--panel)}
+.setup header{justify-content:center}
+.setup .header-actions{width:100%;justify-content:space-between;order:-1}
+.setup .brand{width:min(100%,65dvh);display:block}
+.art{display:block;width:100%;overflow:hidden}
+.setup .brand .art{border-radius:6px}
+.setup #screen{gap:14px}
+.setup h2{display:flex;align-items:center;gap:10px;font-size:clamp(22px,6.6vw,31px)}
+.setup h2:before,.setup h2:after{content:"";height:3px;background:var(--accent);flex:1}
+.setup .choices:not(.topics) .choice{font-size:32px;padding:4px}
+.topics .choice:nth-child(n){align-items:center;justify-content:center;gap:4px;padding:9px 2px;background:#080d1e;color:#fff2ce;border:3px solid #14f5ef;font-size:clamp(20px,5.6vw,28px)}
+.topics .choice:nth-child(3n+1){border-color:#ff6369}
+.topics .choice[aria-pressed=true]{border-color:#d2fa27;color:#d2fa27;box-shadow:0 3px #789310}
+.card-count{top:4px;right:4px;background:transparent;color:#fff2ce;font:18px Arcade}
+[data-action=start]{font-size:34px}
+[data-action=start]:after{content:"";display:inline-block;margin-left:12px;border:10px solid transparent;border-left:14px solid currentColor;border-right:0}
+.private-icon svg,.result-icon svg{width:50px}
+.private-icon svg{--badge-detail:#ffdb63}
+[data-theme=light] .private-icon svg{--badge-detail:#142447}
+:root[data-theme=light]{--page:#fff8e6;--tile:#e4f5f4;--text:#142447;--accent:#00616b;--purple:#b52145;--line:#79a9ab}
+[data-theme=light] body{background:var(--page)}
+[data-theme=light] .art{filter:invert(1) hue-rotate(180deg) contrast(1.18);mix-blend-mode:multiply}
+[data-theme=light] .topics .choice{background:white;color:var(--text);border-color:var(--accent)}
+[data-theme=light] .card-count{color:inherit}
+[data-theme=light] .choice[aria-pressed=true]{background:#cffa65;color:#102540;border-color:#142447;box-shadow:0 3px #142447}
+[data-theme=light] .topics .choice[aria-pressed=true]{background:#e4ffab;border-color:#142447;color:#142447}
+[data-theme=light] .primary:enabled{background:#bd2445;color:white;border-color:#971537;box-shadow:0 4px #681832,0 7px #142447}
+[data-theme=light] .primary:enabled:active{box-shadow:0 3px #142447}
+[data-theme=light] .logo i:nth-child(3){background:#cb5115}
+[data-theme=light] button:focus-visible{outline:3px solid #2346be;outline-offset:4px}
+
+@media(max-height:740px){
+  .setup .brand{width:min(80%,43dvh)}
+  .setup,.setup #screen{gap:9px}
+  .topic-icon{width:86px}
+}
 </style></head><body><div class="shell"><header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Secret Grid</div><div class="header-actions"><button class="help" id="help">How to Play</button><button type="button" class="help settings-button" id="open-settings" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h5m5 0h8M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="8.5" cy="18" r="2.5"/></svg></button></div></header><main id="screen" class="stack" aria-live="polite"></main></div><dialog id="rules" aria-labelledby="rules-title"><h2 id="rules-title">How to Play</h2><ol><li>Everyone passes the phone around privately.</li><li>Everyone except one player sees the secret word.</li><li>The remaining player is the Chameleon and sees only that role.</li><li>After roles are hidden, everyone sees the same 4×4 grid.</li><li>Each player says one clue aloud.</li><li>Normal players try to prove they know the secret without making it obvious.</li><li>The Chameleon tries to bluff and work out the secret.</li><li>Everyone discusses and votes.</li><li>If the Chameleon is caught, they get one final guess of the secret word.</li></ol><button class="primary" id="close-rules">Back to game</button></dialog><dialog id="settings" aria-labelledby="settings-title"><div class="stack"><h2 id="settings-title">Settings</h2><fieldset><legend>Theme</legend><div class="theme-options"><label class="theme-choice"><input type="radio" name="theme" value="light">Light</label><label class="theme-choice"><input type="radio" name="theme" value="dark" checked>Dark</label></div></fieldset><button type="button" class="primary" id="close-settings">Done</button></div></dialog><dialog id="full-grid" aria-labelledby="full-grid-title"><div class="full-grid-layout"><div class="full-grid-header"><h2 id="full-grid-title"></h2><button class="help" id="close-full-grid" type="button" autofocus>Close grid</button></div><p class="muted full-grid-hint">Rotate for landscape.</p><div class="word-grid" id="full-grid-words" aria-label="Topic word grid"></div></div></dialog><script>
-(()=>{'use strict';const topics={"Animals":[["Lion","Penguin","Dolphin","Snake","Elephant","Shark","Monkey","Crocodile","Giraffe","Turtle","Tiger","Kangaroo","Panda","Eagle","Gorilla","Octopus"],["Wolf","Fox","Otter","Seal","Bear","Owl","Eel","Frog","Rabbit","Bat","Deer","Hedgehog","Badger","Swan","Beaver","Lobster"],["Zebra","Rhino","Hippo","Koala","Sloth","Lemur","Jaguar","Cheetah","Camel","Flamingo","Toucan","Peacock","Ostrich","Meerkat","Chameleon","Iguana"]],"Food":[["Pizza","Pasta","Burger","Taco","Salad","Soup","Sushi","Curry","Bread","Cheese","Apple","Banana","Cake","Ice cream","Popcorn","Chocolate"],["Waffle","Croissant","Porridge","Bagel","Pancake","Omelette","Muffin","Toast","Yoghurt","Granola","Jam","Honey","Butter","Cereal","Crumpet","Scone"],["Burrito","Falafel","Dumpling","Noodles","Risotto","Paella","Lasagne","Quiche","Biryani","Samosa","Kebab","Hummus","Tortilla","Gnocchi","Ramen","Tempura"]],"School":[["Pencil","Ruler","Notebook","Backpack","Teacher","Library","Desk","Whiteboard","Science","Maths","History","Art","Music","Sport","Lunch","Homework"],["Assembly","Playground","Canteen","Corridor","Classroom","Gym","Hall","Locker","Headteacher","Caretaker","Prefect","Classmate","Register","Timetable","Bell","Uniform"],["Compass","Protractor","Calculator","Eraser","Glue","Scissors","Stapler","Highlighter","Folder","Clipboard","Atlas","Dictionary","Textbook","Flashcard","Pencil case","Paintbrush"]],"Movies & TV":[["Frozen","Shrek","Toy Story","Moana","Bluey","Paddington","Finding Nemo","Cars","Minions","Spider-Man","Batman","Star Wars","Harry Potter","The Lion King","Inside Out","Matilda"],["Up","Coco","Wall-E","Ratatouille","Brave","Luca","Encanto","Tangled","Zootopia","Coraline","Bolt","Bambi","Aladdin","Mulan","Hercules","Dumbo"],["Jumanji","Wonka","Home Alone","Mary Poppins","Jurassic Park","Doctor Who","Scooby-Doo","Pokémon","SpongeBob","The Simpsons","Sonic","Wednesday","Avatar","Kung Fu Panda","Garfield","Narnia"]]};const icons=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 12c-2.5 0-3.5 2-5.5 3.6C4 18 6 21 8.4 20c1.2-.5 2.2-1.3 3.6-1.3s2.4.8 3.6 1.3c2.4 1 4.4-2 1.9-4.4C15.5 14 14.5 12 12 12Z\"/><ellipse cx=\"5\" cy=\"9\" rx=\"2\" ry=\"2.7\" transform=\"rotate(-24 5 9)\"/><ellipse cx=\"9.5\" cy=\"5.8\" rx=\"1.7\" ry=\"2.4\"/><ellipse cx=\"14.5\" cy=\"5.8\" rx=\"1.7\" ry=\"2.4\"/><ellipse cx=\"19\" cy=\"9\" rx=\"2\" ry=\"2.7\" transform=\"rotate(24 19 9)\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13h18M5 16a7 7 0 0 0 14 0M5 10a7 7 0 0 1 14 0M9 7h.01M15 7h.01M12 5h.01\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6C9 4 5 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1v13M6 9c1-.2 2.2 0 3 .4M15 9.4c.8-.4 2-.6 3-.4\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"m10 10 5 2.5-5 2.5z\"/></svg>"];let count=4,topic='Animals',game=null,player=0,vote=null,phase='start',shown=false;const screen=document.querySelector('#screen'),rules=document.querySelector('#rules');const settings=document.querySelector('#settings');
+(()=>{'use strict';const topics={"Animals":[["Lion","Penguin","Dolphin","Snake","Elephant","Shark","Monkey","Crocodile","Giraffe","Turtle","Tiger","Kangaroo","Panda","Eagle","Gorilla","Octopus"],["Wolf","Fox","Otter","Seal","Bear","Owl","Eel","Frog","Rabbit","Bat","Deer","Hedgehog","Badger","Swan","Beaver","Lobster"],["Zebra","Rhino","Hippo","Koala","Sloth","Lemur","Jaguar","Cheetah","Camel","Flamingo","Toucan","Peacock","Ostrich","Meerkat","Chameleon","Iguana"]],"Food":[["Pizza","Pasta","Burger","Taco","Salad","Soup","Sushi","Curry","Bread","Cheese","Apple","Banana","Cake","Ice cream","Popcorn","Chocolate"],["Waffle","Croissant","Porridge","Bagel","Pancake","Omelette","Muffin","Toast","Yoghurt","Granola","Jam","Honey","Butter","Cereal","Crumpet","Scone"],["Burrito","Falafel","Dumpling","Noodles","Risotto","Paella","Lasagne","Quiche","Biryani","Samosa","Kebab","Hummus","Tortilla","Gnocchi","Ramen","Tempura"]],"School":[["Pencil","Ruler","Notebook","Backpack","Teacher","Library","Desk","Whiteboard","Science","Maths","History","Art","Music","Sport","Lunch","Homework"],["Assembly","Playground","Canteen","Corridor","Classroom","Gym","Hall","Locker","Headteacher","Caretaker","Prefect","Classmate","Register","Timetable","Bell","Uniform"],["Compass","Protractor","Calculator","Eraser","Glue","Scissors","Stapler","Highlighter","Folder","Clipboard","Atlas","Dictionary","Textbook","Flashcard","Pencil case","Paintbrush"]],"Movies & TV":[["Frozen","Shrek","Toy Story","Moana","Bluey","Paddington","Finding Nemo","Cars","Minions","Spider-Man","Batman","Star Wars","Harry Potter","The Lion King","Inside Out","Matilda"],["Up","Coco","Wall-E","Ratatouille","Brave","Luca","Encanto","Tangled","Zootopia","Coraline","Bolt","Bambi","Aladdin","Mulan","Hercules","Dumbo"],["Jumanji","Wonka","Home Alone","Mary Poppins","Jurassic Park","Doctor Who","Scooby-Doo","Pokémon","SpongeBob","The Simpsons","Sonic","Wednesday","Avatar","Kung Fu Panda","Garfield","Narnia"]]};// Window onto the arcade artwork. All controls and their labels remain live HTML.
+const artwork=box=>`<svg class="art" viewBox="${box}" aria-hidden="true"><image href="arcade.png" width="1024" height="1536"/></svg>`;
+const icons=['162 818 278 112','584 818 278 112','162 1054 278 116','584 1054 278 116'].map(artwork);
+// Each path uses the same 20-pixel canvas and theme colours.
+const badge=(base,detail)=>`<svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges">
+  <path fill="var(--accent)" fill-rule="evenodd" d="${base}"/>
+  <path fill="var(--badge-detail,var(--purple))" d="${detail}"/>
+</svg>`;
+const badges={
+  lock:badge('M5 8V4H7V2H13V4H15V8H17V18H3V8Z M7 8H13V5H12V4H8V5H7Z M8 11H12V14H11V16H9V14H8Z','M3 8H17V10H3Z'),
+  key:badge('M2 7H4V5H10V7H12V9H19V15H17V12H15V14H13V12H12V13H10V15H4V13H2Z M5 8V12H9V8Z','M12 9H19V10H12Z'),
+  cup:badge('M5 3H15V4H19V9H17V11H14V12H12V13H11V16H15V18H5V16H9V13H8V12H6V11H3V9H1V4H5Z M3 6V9H5V6Z M15 6V9H17V6Z','M9 5H11V7H13V8H11V10H9V8H7V7H9Z M1 14H3V16H1Z M17 14H19V16H17Z'),
+  lizard:badge('M1 9H2V7H4V5H6V4H10V6H14V7H17V9H19V15H17V17H12V16H11V13H15V14H13V15H17V12H12V11H10V14H8V11H6V13H4V11H1Z M4 7H7V10H4Z','M5 8H6V9H5Z M9 6H11V9H9Z M13 7H15V10H13Z')
+};
+const brand=document.querySelector('.brand');
+const compactBrand=brand.innerHTML;
+let count=4,topic='Animals',game=null,player=0,vote=null,phase='start',shown=false;const screen=document.querySelector('#screen'),rules=document.querySelector('#rules');const settings=document.querySelector('#settings');
 const themeOptions=Array.from(settings.querySelectorAll('input[name="theme"]'));
 const settingsButton=document.querySelector('#open-settings');
 function syncTheme(theme){
   document.documentElement.dataset.theme=theme;
-  document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#f9f9f5':'#14131d';
+  document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#fff8e6':'#080d1e';
   for(const option of themeOptions)option.checked=option.value===theme;
 }
 syncTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
@@ -131,7 +193,13 @@ fullGrid.addEventListener('close',()=>{
   fullGridTrigger?.focus();
   fullGridTrigger=null;
 });
-const rand=n=>{const a=new Uint32Array(1),limit=2**32-(2**32%n);do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n};function button(label,action,cls='primary',extra=''){return `<button class="${cls}" data-action="${action}" ${extra}>${label}</button>`}function render(){document.body.classList.toggle('private',phase==='pass'||phase==='role');let html='';const progress=()=>`<div class="progress" aria-hidden="true">${Array.from({length:count},(_,i)=>`<span class="${i<player?'done':''}"></span>`).join('')}</div><p class="eyebrow">Player ${player+1} of ${count}</p>`;if(phase==='start'){html=`<section class="panel stack"><h2>Players</h2><div class="choices">${[3,4,5,6,7,8].map(n=>button(n,'count:'+n,'choice',`aria-pressed="${count===n}"`)).join('')}</div><h2>Topic</h2><div class="choices topics">${Object.keys(topics).map((t,i)=>button(`<span class="topic-icon" aria-hidden="true">${icons[i]}</span>${t}<span class="card-count" aria-hidden="true">${topics[t].length}</span>`,'topic:'+i,'choice',`aria-pressed="${topic===t}" aria-label="${t}, ${topics[t].length} cards"`)).join('')}</div></section>${button('Start Game','start')}`;}else if(phase==='pass'){html=`${progress()}<section class="panel stack center"><div class="private-icon" aria-hidden="true">🔒</div><h1>Pass the phone to Player ${player+1}</h1>${button('Reveal my role','reveal')}</section>`;}else if(phase==='role'){const cham=player===game.chameleon;html=`${progress()}<section class="panel stack center"><div class="private-icon" aria-hidden="true">${cham?'🦎':'🔑'}</div><h1>${cham?'You are the Chameleon':'You know the secret'}</h1>${cham?'':`<div class="secret">${game.secret}</div>`}${button('Hide &amp; Pass On','next')}</section>`;}else if(phase==='grid'){html=`<h1>${topic}</h1><div class="word-grid" aria-label="Topic word grid">${wordTiles()}</div><section class="board-actions" aria-label="Round controls">${button('Full-screen grid','full-grid','secondary')}${button('Vote','vote')}</section>`;}else if(phase==='vote'){html=`<h1>Who is the Chameleon?</h1><div class="vote-grid">${Array.from({length:count},(_,i)=>button('Player '+(i+1),'pick:'+i,'choice',`aria-pressed="${vote===i}"`)).join('')}</div>${button('Lock in vote','lock','primary',vote===null?'disabled':'')} ${button('Back to grid','grid','secondary')}`;}else if(phase==='result'){const caught=vote===game.chameleon;html=`<section class="panel stack center"><div class="result-icon" aria-hidden="true">${caught?'🎉':'🦎'}</div><h1>${caught?'You found the Chameleon!':'The Chameleon escaped!'}</h1><div class="callout"><p>The Chameleon was</p><h2>Player ${game.chameleon+1}</h2></div>${caught&&!shown?'<p>One last guess, Chameleon.</p>':''}${caught&&!shown?button('Full-screen grid','full-grid','secondary'):''}${shown?`<div class="callout"><p>The secret word was</p><div class="secret">${game.secret}</div></div>`:button('Reveal Secret Word','word')}</section>${button('Play Again','again',shown?'primary':'secondary')}`;}screen.innerHTML=html;window.scrollTo(0,0)}const cardBags=new Map(),lastCards=new Map();
+const rand=n=>{const a=new Uint32Array(1),limit=2**32-(2**32%n);do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n};function button(label,action,cls='primary',extra=''){return `<button class="${cls}" data-action="${action}" ${extra}>${label}</button>`}function render(){
+  const setup=phase==='start';
+  document.body.classList.toggle('setup',setup);
+  brand.innerHTML=setup?artwork('0 0 1024 433'):compactBrand;
+  brand.setAttribute('role','img');
+  brand.setAttribute('aria-label','Secret Grid');
+document.body.classList.toggle('private',phase==='pass'||phase==='role');let html='';const progress=()=>`<div class="progress" aria-hidden="true">${Array.from({length:count},(_,i)=>`<span class="${i<player?'done':''}"></span>`).join('')}</div><p class="eyebrow">Player ${player+1} of ${count}</p>`;if(phase==='start'){html=`<section class="stack"><h2>Number of players</h2><div class="choices">${[3,4,5,6,7,8].map(n=>button(n,'count:'+n,'choice',`aria-pressed="${count===n}"`)).join('')}</div><h2>Choose a topic</h2><div class="choices topics">${Object.keys(topics).map((t,i)=>button(`<span class="topic-icon" aria-hidden="true">${icons[i]}</span>${t}<span class="card-count" aria-hidden="true">${topics[t].length}</span>`,'topic:'+i,'choice',`aria-pressed="${topic===t}" aria-label="${t}, ${topics[t].length} cards"`)).join('')}</div></section>${button('Start Game','start')}`;}else if(phase==='pass'){html=`${progress()}<section class="panel stack center"><div class="private-icon" aria-hidden="true">${badges.lock}</div><h1>Pass the phone to Player ${player+1}</h1>${button('Reveal my role','reveal')}</section>`;}else if(phase==='role'){const cham=player===game.chameleon;html=`${progress()}<section class="panel stack center"><div class="private-icon" aria-hidden="true">${cham?badges.lizard:badges.key}</div><h1>${cham?'You are the Chameleon':'You know the secret'}</h1>${cham?'':`<div class="secret">${game.secret}</div>`}${button('Hide &amp; Pass On','next')}</section>`;}else if(phase==='grid'){html=`<h1>${topic}</h1><div class="word-grid" aria-label="Topic word grid">${wordTiles()}</div><section class="board-actions" aria-label="Round controls">${button('Full-screen grid','full-grid','secondary')}${button('Vote','vote')}</section>`;}else if(phase==='vote'){html=`<h1>Who is the Chameleon?</h1><div class="vote-grid">${Array.from({length:count},(_,i)=>button('Player '+(i+1),'pick:'+i,'choice',`aria-pressed="${vote===i}"`)).join('')}</div>${button('Lock in vote','lock','primary',vote===null?'disabled':'')} ${button('Back to grid','grid','secondary')}`;}else if(phase==='result'){const caught=vote===game.chameleon;html=`<section class="panel stack center"><div class="result-icon" aria-hidden="true">${caught?badges.cup:badges.lizard}</div><h1>${caught?'You found the Chameleon!':'The Chameleon escaped!'}</h1><div class="callout"><p>The Chameleon was</p><h2>Player ${game.chameleon+1}</h2></div>${caught&&!shown?'<p>One last guess, Chameleon.</p>':''}${caught&&!shown?button('Full-screen grid','full-grid','secondary'):''}${shown?`<div class="callout"><p>The secret word was</p><div class="secret">${game.secret}</div></div>`:button('Reveal Secret Word','word')}</section>${button('Play Again','again',shown?'primary':'secondary')}`;}screen.innerHTML=html;window.scrollTo(0,0)}const cardBags=new Map(),lastCards=new Map();
 function drawCard(topic){
   const deck=topics[topic];
   let remaining=cardBags.get(topic);
