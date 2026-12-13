@@ -32,7 +32,10 @@ h2{font-size:1.12rem;letter-spacing:-.02em}
 .topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .topics .choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;text-align:left;padding:11px 12px;min-height:83px}
 .topics .choice[aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--topic);background:#303044}
-.topic-icon{display:block;width:min(68%,15dvh)}.topic-icon svg{width:100%;height:100%}
+.topic-icon{display:block;width:min(68%,15dvh)}.topic-icon svg{display:block;width:100%;height:auto}
+.topic-rays{display:none;fill:#d2fa27}
+.topics .choice[aria-pressed=true] .topic-rays{display:inline}
+[data-theme=light] .topic-rays{fill:#557206}
 .card-count{position:absolute;right:8px;top:8px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#171623;font-weight:820;font-size:.8125rem;font-variant-numeric:tabular-nums}
 .private-icon,.result-icon{display:grid;place-items:center;width:62px;height:62px;border:1px solid var(--line);border-radius:17px;background:var(--tile);font-size:31px;line-height:1}
 .secret{color:var(--accent);font-size:clamp(30px,9vw,57px);font-weight:900;line-height:1.1;letter-spacing:-.06em;overflow-wrap:anywhere}
@@ -181,7 +184,128 @@ h2{font-size:26px}
   ]
 };// Window onto the arcade artwork. All controls and their labels remain live HTML.
 const artwork=box=>`<svg class="art" viewBox="${box}" aria-hidden="true"><image href="arcade.png" width="1024" height="1536"/></svg>`;
-const icons=['162 818 278 112','584 818 278 112','162 1054 278 116','584 1054 278 116'].map(artwork);
+// Hand-drawn topic sprites. Each character is one pixel; dots are transparent.
+const topicSprites = [
+  {
+    palette: {"o":"#782139","r":"#eb5365","p":"#ff9b8a","h":"#ffd5a7"},
+    rows: [
+      ".......ooo....ooo",
+      "......orhho..ohhro",
+      "......ophhho.ohhhpo",
+      "......ophhho.ohhhpo",
+      "......orppro.orppro",
+      "..ooo..oooo..oooo..ooo",
+      ".orhho............ohhro",
+      "ophhhho..........ohhhhpo",
+      "ophhhho...oooo...ohhhhpo",
+      "orppro...oppppo...orppro",
+      ".oooo...orpphpro...oooo",
+      ".......orpphhppro",
+      "......orpphhhhppro",
+      "......orppphhpppro",
+      ".....orppppppppppro",
+      ".....orrrppppppprro",
+      "......ooooo..ooooo",
+    ],
+  },
+  {
+    palette: {"o":"#713523","b":"#e4772f","a":"#ffa840","h":"#ffe4a2","s":"#ffcc6d","g":"#4bac39","l":"#8ee74a","c":"#ffe14a","m":"#a94e2e"},
+    rows: [
+      ".......oooooooooo",
+      ".....ooaahaaaahaaoo",
+      "...ooaaahaaaahaaaaoo",
+      "..oaaahaaasaasaaaahaao",
+      ".oaaaaaaahaaaaaahaaaaao",
+      ".oaaasaaaaaaaaaaaasaaao",
+      "oaaaaaaaaaaaaaaaaaaaaaao",
+      "obaaaaaaaaaaaaaaaaaaaabo",
+      "obbbbbbbbbbbbbbbbbbbbbbo",
+      ".oooooooooooooooooooooo",
+      ".olllggllllcgllllgglllo",
+      "ollgggllggccccgggllggllo",
+      ".ogmmmmmmccccccmmmmmmgo",
+      "..ommmmmmmccccmmmmmmo",
+      "..oooooooooooooooooooo",
+      ".oaaaaaaaaaaaaaaaaaaaao",
+      ".obaaaaaaaaaaaaaaaaaabo",
+      "..obbbbbbbbbbbbbbbbbbo",
+      "...oooooooooooooooooo",
+    ],
+  },
+  {
+    palette: {"o":"#142644","b":"#136898","c":"#2899cd","h":"#63d5ef","p":"#fff2ce","s":"#d5c2a5","r":"#eb5265","l":"#ff8881","d":"#af344e","y":"#ffd44b","z":"#c5882d"},
+    rows: [
+      "..............oooo",
+      "...........oooccccooo",
+      "........oooccccccccccooo",
+      ".....oooccccccccccccccco",
+      "..ooocchccccccccchhcoooo",
+      ".ohhhccccccccccoooooppo",
+      ".obbbhhhccccooooppppppo",
+      ".obbbbbboooooppppppspo",
+      "..oobbbboppppppssspppo",
+      "....oobooppsssssppooo",
+      "....ooooooosppoooooo",
+      "..oollooodooooooddppo",
+      ".ollllllloooooooopppo",
+      "odrrrrrrropppppsyzzpo",
+      "odrrrrrrropppppyyyzpo",
+      "odrrrrrrropssspyyyzoo",
+      ".oodrrrrropppopyyyzo",
+      "...oodrrroppoo.yyyz",
+      ".....oodrooo...yzyz",
+      ".......ooo.....z..z",
+    ],
+  },
+  {
+    palette: {"o":"#152340","b":"#28445b","p":"#fff2ce","s":"#d6c8a8","r":"#ec4e62","l":"#ff8080","d":"#a82f4b"},
+    rows: [
+      "....................oooo",
+      "...............oooooppbo",
+      "..........oooooppbbsppbo",
+      ".....oooooppbbsppbbboo",
+      "..oooppbbsppbbbooooo",
+      "..obpsppbbbooooo",
+      "...obbbooo",
+      "..oooooooooooooooooooooo",
+      "..obppbbppbbppbbppbbppbo",
+      "..osppbbspbbspbbspbbspbo",
+      "..oooooooooooooooooooooo",
+      "..ollllllllllllllllllllo",
+      "..orrrrrrrrorrrrrrrrrrro",
+      "..orrrrrrrrooorrrrrrrrro",
+      "..orrrrrrrrooooorrrrrrro",
+      "..orrrrrrrroooooorrrrrro",
+      "..orrrrrrrrooooorrrrrrro",
+      "..orrrrrrrrooorrrrrrrrro",
+      "..odrrrrrrrorrrrrrrrrddo",
+      "...oddddddddddddddddddo",
+      "....oooooooooooooooooo",
+    ],
+  },
+];
+
+function drawTopicSprite({palette, rows}) {
+  const width = Math.max(...rows.map(row => row.length));
+  const left = Math.floor((48 - width) / 2);
+  const top = Math.floor((24 - rows.length) / 2);
+  const pixels = {};
+  rows.forEach((row, y) => {
+    for (const run of row.matchAll(/(.)\1*/g)) {
+      const color = run[1];
+      if (color === '.') continue;
+      const length = run[0].length;
+      pixels[color] = (pixels[color] || '') + `M${left + run.index} ${top + y}h${length}v1h-${length}z`;
+    }
+  });
+  return Object.keys(palette).map(color => `<path fill="${palette[color]}" d="${pixels[color]}"/>`).join('');
+}
+// A single pixel-grid burst, reflected around the sprite. Selection controls visibility.
+const leftRays = 'M5 3h2v1h1v1h1v1H7V5H6V4H5z M2 11h6v2H2z M7 18h2v1H8v1H7v1H5v-1h1v-1h1z';
+const icons = topicSprites.map(sprite => `<svg class="topic-sprite" viewBox="0 0 48 24" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  ${drawTopicSprite(sprite)}
+  <g class="topic-rays"><path d="${leftRays}"/><path d="${leftRays}" transform="translate(48 0) scale(-1 1)"/></g>
+</svg>`);
 // Each path uses the same 20-pixel canvas and theme colours.
 const badge=(base,detail)=>`<svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges">
   <path fill="var(--accent)" fill-rule="evenodd" d="${base}"/>
