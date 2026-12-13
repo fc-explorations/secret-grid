@@ -116,6 +116,19 @@ h2{font-size:26px}
 .card-count{top:4px;right:4px;background:transparent;color:#fff2ce;font:18px Arcade}
 [data-action=start]{font-size:34px}
 [data-action=start]:after{content:"";display:inline-block;margin-left:12px;border:10px solid transparent;border-left:14px solid currentColor;border-right:0}
+/* Reserve two lines each for the title and secret above the shared button. */
+.role-message{
+  width:100%;display:grid;align-content:center;gap:10px;
+  font-size:clamp(24px,7.5vw,46px);min-height:calc(4.2em + 10px)
+}
+.role-message h1{font-size:1em;line-height:1}
+.role-message .secret{font-size:1.1em;line-height:1;text-wrap:balance}
+@media(max-height:500px){
+  .private .private-icon{display:none}
+  .private .shell,.private #screen,.private .panel{gap:8px}
+  .private .panel{padding:10px}
+  .role-message{font-size:24px}
+}
 .private-icon svg,.result-icon svg{width:50px}
 .private-icon svg{--badge-detail:#ffdb63}
 [data-theme=light] .private-icon svg{--badge-detail:#142447}
@@ -228,7 +241,21 @@ const rand=n=>{const a=new Uint32Array(1),limit=2**32-(2**32%n);do{crypto.getRan
   brand.innerHTML=setup?artwork('0 0 1024 433'):compactBrand;
   brand.setAttribute('role','img');
   brand.setAttribute('aria-label','Secret Grid');
-document.body.classList.toggle('private',phase==='pass'||phase==='role');let html='';const progress=()=>`<div class="progress" aria-hidden="true">${Array.from({length:count},(_,i)=>`<span class="${i<player?'done':''}"></span>`).join('')}</div><p class="eyebrow">Player ${player+1} of ${count}</p>`;if(phase==='start'){html=`<section class="stack"><h2>Number of players</h2><div class="choices">${[3,4,5,6,7,8].map(n=>button(n,'count:'+n,'choice',`aria-pressed="${count===n}"`)).join('')}</div><h2>Choose a topic</h2><div class="choices topics">${Object.keys(topics).map((t,i)=>button(`<span class="topic-icon" aria-hidden="true">${icons[i]}</span>${t}<span class="card-count" aria-hidden="true">${topics[t].length}</span>`,'topic:'+i,'choice',`aria-pressed="${topic===t}" aria-label="${t}, ${topics[t].length} cards"`)).join('')}</div></section>${button('Start Game','start')}`;}else if(phase==='pass'){html=`${progress()}<section class="panel stack center"><div class="private-icon" aria-hidden="true">${badges.lock}</div><h1>Pass the phone to Player ${player+1}</h1>${button('Reveal my role','reveal')}</section>`;}else if(phase==='role'){const cham=player===game.chameleon;html=`${progress()}<section class="panel stack center"><div class="private-icon" aria-hidden="true">${cham?badges.lizard:badges.key}</div><h1>${cham?'You are the Chameleon':'You know the secret'}</h1>${cham?'':`<div class="secret">${game.secret}</div>`}${button('Hide &amp; Pass On','next')}</section>`;}else if(phase==='grid'){html=`<h1>${topic}</h1><div class="word-grid" aria-label="Topic word grid">${wordTiles()}</div><section class="board-actions" aria-label="Round controls">${button('Full-screen grid','full-grid','secondary')}${button('Vote','vote')}</section>`;}else if(phase==='vote'){html=`<h1>Who is the Chameleon?</h1><div class="vote-grid">${Array.from({length:count},(_,i)=>button('Player '+(i+1),'pick:'+i,'choice',`aria-pressed="${vote===i}"`)).join('')}</div>${button('Lock in vote','lock','primary',vote===null?'disabled':'')} ${button('Back to grid','grid','secondary')}`;}else if(phase==='result'){const caught=vote===game.chameleon;html=`<section class="panel stack center"><div class="result-icon" aria-hidden="true">${caught?badges.cup:badges.lizard}</div><h1>${caught?'You found the Chameleon!':'The Chameleon escaped!'}</h1><div class="callout"><p>The Chameleon was</p><h2>Player ${game.chameleon+1}</h2></div>${caught&&!shown?'<p>One last guess, Chameleon.</p>':''}${caught&&!shown?button('Full-screen grid','full-grid','secondary'):''}${shown?`<div class="callout"><p>The secret word was</p><div class="secret">${game.secret}</div></div>`:button('Reveal Secret Word','word')}</section>${button('Play Again','again',shown?'primary':'secondary')}`;}screen.innerHTML=html;window.scrollTo(0,0)}const cardBags=new Map(),lastCards=new Map();
+document.body.classList.toggle('private',phase==='pass'||phase==='role');let html='';const progress=()=>`<div class="progress" aria-hidden="true">${Array.from({length:count},(_,i)=>`<span class="${i<player?'done':''}"></span>`).join('')}</div><p class="eyebrow">Player ${player+1} of ${count}</p>`;if(phase==='start'){html=`<section class="stack"><h2>Number of players</h2><div class="choices">${[3,4,5,6,7,8].map(n=>button(n,'count:'+n,'choice',`aria-pressed="${count===n}"`)).join('')}</div><h2>Choose a topic</h2><div class="choices topics">${Object.keys(topics).map((t,i)=>button(`<span class="topic-icon" aria-hidden="true">${icons[i]}</span>${t}<span class="card-count" aria-hidden="true">${topics[t].length}</span>`,'topic:'+i,'choice',`aria-pressed="${topic===t}" aria-label="${t}, ${topics[t].length} cards"`)).join('')}</div></section>${button('Start Game','start')}`;}else if(phase==='pass'||phase==='role'){
+  const hidden=phase==='pass';
+  const cham=player===game.chameleon;
+  const icon=hidden?badges.lock:cham?badges.lizard:badges.key;
+  const title=hidden?`Pass the phone to Player ${player+1}`:cham?'You are the Chameleon':'You know the secret';
+  html=`${progress()}
+    <section class="panel stack center">
+      <div class="private-icon" aria-hidden="true">${icon}</div>
+      <div class="role-message">
+        <h1>${title}</h1>
+        ${hidden||cham?'':`<div class="secret">${game.secret}</div>`}
+      </div>
+      ${hidden?button('Reveal my role','reveal'):button('Hide &amp; Pass On','next')}
+    </section>`;
+}else if(phase==='grid'){html=`<h1>${topic}</h1><div class="word-grid" aria-label="Topic word grid">${wordTiles()}</div><section class="board-actions" aria-label="Round controls">${button('Full-screen grid','full-grid','secondary')}${button('Vote','vote')}</section>`;}else if(phase==='vote'){html=`<h1>Who is the Chameleon?</h1><div class="vote-grid">${Array.from({length:count},(_,i)=>button('Player '+(i+1),'pick:'+i,'choice',`aria-pressed="${vote===i}"`)).join('')}</div>${button('Lock in vote','lock','primary',vote===null?'disabled':'')} ${button('Back to grid','grid','secondary')}`;}else if(phase==='result'){const caught=vote===game.chameleon;html=`<section class="panel stack center"><div class="result-icon" aria-hidden="true">${caught?badges.cup:badges.lizard}</div><h1>${caught?'You found the Chameleon!':'The Chameleon escaped!'}</h1><div class="callout"><p>The Chameleon was</p><h2>Player ${game.chameleon+1}</h2></div>${caught&&!shown?'<p>One last guess, Chameleon.</p>':''}${caught&&!shown?button('Full-screen grid','full-grid','secondary'):''}${shown?`<div class="callout"><p>The secret word was</p><div class="secret">${game.secret}</div></div>`:button('Reveal Secret Word','word')}</section>${button('Play Again','again',shown?'primary':'secondary')}`;}screen.innerHTML=html;window.scrollTo(0,0)}const cardBags=new Map(),lastCards=new Map();
 function drawCard(topic){
   const deck=topics[topic];
   let remaining=cardBags.get(topic);
