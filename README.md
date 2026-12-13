@@ -14,7 +14,7 @@
 
 ## Topics
 
-Choose from **Animals**, **Food**, **School**, or **Movies & TV**. Each topic has multiple word grids, and the game avoids dealing the same grid twice in a row.
+Choose from **Animals**, **Food**, **School**, or **Movies & TV**. Each topic has five 16-word grids, and the game avoids dealing the same grid twice in a row.
 
 ## Play or run locally
 
