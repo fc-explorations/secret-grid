@@ -1,12 +1,12 @@
 # Secret Grid
 
-**A pass-the-phone party game for 3–8 players.** One player is the Chameleon: they have to blend in, figure out the secret word, and avoid getting caught.
+**A pass-the-phone party game for 3–6 players.** One player is the Chameleon: they have to blend in, figure out the secret word, and avoid getting caught.
 
 ▶ **[Play Secret Grid](https://fc-explorations.github.io/secret-grid/)**
 
 ## How to play
 
-1. Choose 3–8 players and a topic.
+1. Choose 3–6 players and a topic.
 2. Pass the phone around. Each player privately reveals their role. Everyone sees the secret word except the Chameleon.
 3. Look at the shared 4×4 word grid, then take turns giving one clue.
 4. Discuss and vote for who you think is the Chameleon.
