@@ -87,11 +87,12 @@ body.private{--accent:var(--purple);--panel:var(--page);--tile:var(--page);--lin
 :root[data-theme=light] body.private{--accent-ink:white}
 .shell{max-width:32rem;gap:16px;padding-top:max(12px,env(safe-area-inset-top))}
 header{flex-wrap:wrap}
-.brand,h1,h2,.eyebrow,.primary,.secondary,.choice,.secret,.help,#settings legend{
+.brand,h1,h2,.eyebrow,.primary,.secondary,.choice,.secret,.help,#settings legend,.callout > p{
   font-family:Arcade,monospace;font-weight:400;letter-spacing:.015em;text-transform:uppercase;line-height:1
 }
 .brand{font-size:clamp(23px,7vw,36px);color:var(--accent)}
 .help{font-size:19px;padding:6px 9px}
+.callout > p{font-size:20px;line-height:1.15}
 button,.word,.callout,.theme-choice,.private-icon,.result-icon{border-radius:4px!important}
 .primary,.secondary,.choice{font-size:clamp(22px,6vw,30px)}
 .primary{background:#ff6469;color:#110e20;border:3px solid #ff9793;box-shadow:0 4px #a52e41,0 7px var(--accent);margin-bottom:7px}
